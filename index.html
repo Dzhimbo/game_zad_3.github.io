@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🍃 Ниндзя Платформер</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Главное меню -->
+    <div id="mainMenu" class="screen active">
+        <div class="menu-frame">
+            <h1>🍃 Ниндзя Платформер</h1>
+            <div class="menu-buttons">
+                <button id="startBtn" class="menu-btn">🎮 Старт</button>
+                <div class="setting-group switch-container">
+                    <label for="hardcoreToggle">Высота убивает 💀</label>
+                    <input type="checkbox" id="hardcoreToggle">
+                </div>
+                <div id="menuHardcoreBadge" class="hardcore-badge"></div>
+
+                <div class="stats">
+                    <div id="gameHardcoreBadge" class="hardcore-badge small" style="display:none">💀 HC</div>
+                </div>
+                <button id="settingsBtn" class="menu-btn">⚙️ Настройки</button>
+                <button id="exitBtn" class="menu-btn">🚪 Выход</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Меню настроек -->
+    <div id="settingsMenu" class="screen">
+        <div class="menu-frame">
+            <h2>⚙️ Настройки</h2>
+            <div class="settings-content">
+                <div class="setting-group">
+                    <label for="resolutionSelect">Разрешение экрана:</label>
+                    <select id="resolutionSelect">
+                        <option value="400x600">Вертикальный (400x600)</option>
+                        <option value="800x600">800x600</option>
+                        <option value="1280x1024">1280x1024</option>
+                        <option value="1440x1200">1440x1200</option>
+                        <option value="1920x1080">1920x1080</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label for="sensitivity">Чувствительность (скорость):</label>
+                    <input type="range" id="sensitivity" min="1" max="10" value="5" />
+                    <span id="sensitivityValue">5</span>
+                </div>
+
+            </div>
+            <button id="backToMenuBtn" class="menu-btn">🔙 Назад</button>
+        </div>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="gameScreen" class="screen">
+        <div class="game-ui">
+            <div class="stats">
+                <div class="stat">Очки: <span id="score">0</span></div>
+                <div class="stat">Рекорд: <span id="best">0</span></div>
+                <div class="stat">Уровень: <span id="level">1</span></div>
+                <div class="stat">Высота: <span id="height">0</span>м</div>
+                <div class="stat">Жизни: <span id="lives">3</span></div>
+            </div>
+            <button id="pauseBtn" class="ui-btn" title="Пауза (Esc)">⏸️</button>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Меню паузы -->
+    <div id="pauseMenu" class="screen">
+        <div class="menu-frame">
+            <h2>⏸️ Пауза</h2>
+            <div class="menu-buttons">
+                <button id="resumeBtn" class="menu-btn">▶️ Продолжить</button>
+                <button id="menuFromPauseBtn" class="menu-btn">🔙 В меню</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран игры окончен -->
+    <div id="gameOverScreen" class="screen">
+        <div class="menu-frame">
+            <h2>💀 Игра Окончена</h2>
+            <div class="game-stats">
+                <p>Ваш счет: <span id="finalScore">0</span></p>
+                <p>Достигнутая высота: <span id="finalHeight">0</span>м</p>
+                <p>Уровень: <span id="finalLevel">1</span></p>
+            </div>
+            <div class="menu-buttons">
+                <button id="restartBtn" class="menu-btn">🔄 Заново</button>
+                <button id="menuFromGameOverBtn" class="menu-btn">🔙 В меню</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран победы -->
+    <div id="victoryScreen" class="screen">
+        <div class="menu-frame">
+            <h2>🏆 Победа над начальником!</h2>
+            <div class="game-stats">
+                <p>Счет: <span id="victoryScore">0</span></p>
+                <p>Высота: <span id="victoryHeight">0</span>м</p>
+                <p>Дальше только вверх — враги не сдаются!</p>
+            </div>
+            <div class="menu-buttons victory-buttons">
+                <button id="menuFromVictoryBtn" class="menu-btn">🔙 В меню</button>
+                <button id="continueBtn" class="menu-btn">⬆️ Продолжить путь наверх</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
